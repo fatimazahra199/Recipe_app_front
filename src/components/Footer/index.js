@@ -2,7 +2,7 @@ import React from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 
 import "./footer.css";
-import { Row, Col, Navbar, Nav } from "react-bootstrap";
+import { Row, Col } from "react-bootstrap";
 
 const Footer = () => {
   return (

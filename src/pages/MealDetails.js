@@ -7,10 +7,7 @@ import { saveMealIds, getSavedMealIds } from "../utils/localStorage";
 import Cart from "../components/Cart";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useRecipeContext } from "../utils/GlobalState";
-import {
-  UPDATE_CART_QUANTITY,
-  ADD_TO_CART,
-} from "../utils/actions";
+import { UPDATE_CART_QUANTITY, ADD_TO_CART } from "../utils/actions";
 import "./MealDetails.css";
 
 import { useMutation } from "@apollo/client";
@@ -28,15 +25,14 @@ const MealDetails = () => {
   const navigate = useNavigate();
 
   const { idMeal } = useParams();
-  const { products, cart } = state;
+  const { cart } = state;
 
   const [mealDetails, setMealDetails] = useState([]);
-  const [saveMeal, { error }] = useMutation(SAVE_MEAL);
+  const [saveMeal] = useMutation(SAVE_MEAL);
 
   useEffect(() => {
     getMealDetails(`lookup.php?i=${idMeal}`);
-
-  }, []);
+  }, [idMeal]);
 
   useEffect(() => {
     console.log("savedMealIds: ", savedMealIds);
@@ -104,7 +100,6 @@ const MealDetails = () => {
           meal.strMeasure19,
           meal.strMeasure20,
         ],
-        
       }));
 
       setSavedMeals(mealData);
@@ -137,7 +132,7 @@ const MealDetails = () => {
 
   const addToCart = () => {
     console.log("!!!shoppingList: ", shoppingList);
-     let addedItemCount = 0;
+    let addedItemCount = 0;
 
     shoppingList.forEach((item) => {
       // test.forEach((item) => {
@@ -175,13 +170,13 @@ const MealDetails = () => {
   };
 
   // const removeFromCart = () => {
-    // shoppingList.forEach((item) => {
-    //   dispatch({
-    //     type: REMOVE_FROM_CART,
-    //     item: item,
-    //   });
-    //   idbPromise("cart", "delete", { item });
-    // });
+  // shoppingList.forEach((item) => {
+  //   dispatch({
+  //     type: REMOVE_FROM_CART,
+  //     item: item,
+  //   });
+  //   idbPromise("cart", "delete", { item });
+  // });
   // };
 
   const checkChangeController = () => {
@@ -303,14 +298,14 @@ const MealDetails = () => {
                 {Auth.loggedIn() && (
                   <button
                     disabled={savedMealIds?.some(
-                      (savedMealId) => savedMealId === meal.idMeal
+                      (savedMealId) => savedMealId === meal.idMeal,
                     )}
                     className="save-btn btn"
                     style={{ fontWeight: "600" }}
                     onClick={() => handleSaveMeal(meal.idMeal)}
                   >
                     {savedMealIds?.some(
-                      (savedMealId) => savedMealId === meal.idMeal
+                      (savedMealId) => savedMealId === meal.idMeal,
                     )
                       ? "Recipe Saved"
                       : "Save Recipe"}
@@ -333,7 +328,7 @@ const MealDetails = () => {
                     width="600"
                     height="400"
                     src={`https://www.youtube.com/embed/${meal.strYoutube.slice(
-                      -11
+                      -11,
                     )}`}
                     frameBorder="0"
                     allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"

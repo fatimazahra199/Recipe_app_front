@@ -26,20 +26,20 @@ const SearchResult = ({ category, area, ingredient, mealName }) => {
         console.error(JSON.parse(JSON.stringify(err)));
       }
     };
-  const searchByCategoryAndIngredient = () => {
-   if (category !== "" && ingredient !== "") {
-     getRecipe(`filter.php?c=${category}&i=${ingredient}`);
-     setResult(`Category: ${category}, Ingredient: ${ingredient}`);
-   } else if (category !== "") {
-     getRecipe(`filter.php?c=${category}`);
-     setResult(`Category: ${category}`);
-   } else if (ingredient !== "") {
-     getRecipe(`filter.php?i=${ingredient}`);
-     setResult(`Ingredient: ${ingredient}`);
-   } else {
-     setResult("random");
-   }
- };
+    const searchByCategoryAndIngredient = () => {
+      if (category !== "" && ingredient !== "") {
+        getRecipe(`filter.php?c=${category}&i=${ingredient}`);
+        setResult(`Category: ${category}, Ingredient: ${ingredient}`);
+      } else if (category !== "") {
+        getRecipe(`filter.php?c=${category}`);
+        setResult(`Category: ${category}`);
+      } else if (ingredient !== "") {
+        getRecipe(`filter.php?i=${ingredient}`);
+        setResult(`Ingredient: ${ingredient}`);
+      } else {
+        setResult("random");
+      }
+    };
     if (
       category === "" &&
       area === "" &&
@@ -50,6 +50,8 @@ const SearchResult = ({ category, area, ingredient, mealName }) => {
     } else if (area !== "") {
       getRecipe(`filter.php?a=${area}`);
       setResult(area);
+    } else if (category !== "" && ingredient !== "") {
+      searchByCategoryAndIngredient();
     } else if (category !== "") {
       getRecipe(`filter.php?c=${category}`);
       setResult(category);
@@ -59,18 +61,15 @@ const SearchResult = ({ category, area, ingredient, mealName }) => {
     } else if (mealName !== "") {
       getRecipe(`search.php?s=${mealName}`);
       setResult(mealName);
-    } else if (category !== "" && ingredient !== "") {
-     getRecipe(`filter.php?c=${category}&i=${ingredient}`);
-     setResult(`Category: ${category}, Ingredient: ${ingredient}`);
-   } else if (category !== "") {
-     getRecipe(`filter.php?c=${category}`);
-     setResult(`Category: ${category}`);
-   } else if (ingredient !== "") {
-     getRecipe(`filter.php?i=${ingredient}`);
-     setResult(`Ingredient: ${ingredient}`);
-   } else {
-     setResult("random");
-   }
+    } else if (category !== "") {
+      getRecipe(`filter.php?c=${category}`);
+      setResult(`Category: ${category}`);
+    } else if (ingredient !== "") {
+      getRecipe(`filter.php?i=${ingredient}`);
+      setResult(`Ingredient: ${ingredient}`);
+    } else {
+      setResult("random");
+    }
   }, [category, area, ingredient, mealName]);
 
   return (

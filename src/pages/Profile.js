@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import { REMOVE_MEAL } from "../utils/mutations";
 import * as Icon from "react-bootstrap-icons";
 import { Row, Col } from "react-bootstrap";
-import Cart from '../components/Cart';
+import Cart from "../components/Cart";
 import "./Profile.css";
 
 import { QUERY_USER, QUERY_ME } from "../utils/queries";
@@ -22,26 +22,10 @@ const Profile = () => {
     variables: { username: userParam },
   });
 
-  const [removeMeal, { error }] = useMutation(REMOVE_MEAL);
+  const [removeMeal] = useMutation(REMOVE_MEAL);
 
   const userData = data?.me || data?.user || {};
   // navigate to personal profile page if username is yours
-
-  const getIngredients = (recipe) => {
-    const ingredients = [];
-
-    // for (let i = 1; i <= 20; i++) {
-    //   const ingredient = recipe["strIngredient" + i];
-    //   const measure = recipe["strMeasure" + i];
-    //   if (ingredient) {
-    //     ingredients.push(`${ingredient} - ${measure}`);
-    //   }
-    // }
-
-    ingredients.push(recipe.strIngredients);
-    console.log(ingredients);
-    return ingredients;
-  };
 
   const handleDeleteMeal = async (idMeal) => {
     try {
@@ -80,7 +64,6 @@ const Profile = () => {
   return (
     <div className="recipe-results-container">
       <Row className="saved_container">
-        
         <h4>
           {userData.savedRecipes.length
             ? `Viewing ${userData.savedRecipes.length} saved ${
@@ -89,39 +72,38 @@ const Profile = () => {
             : "You have no saved Recipes!"}
         </h4>
         <div className="saved_container_flex">
-        {userData.savedRecipes.map((recipe) => (
-          <Col className="recipe-card" lg={5}>
-            <Link to={`/recipe/${recipe.idMeal}`} key={recipe.idMeal}>
-              <div key={recipe.idMeal}>
-                <Row className="recipe-title">
-                  <h4>{recipe.strMeal}</h4>
-                </Row>
-                <Row>
-                  <img src={recipe.strMealThumb} alt={recipe.strMeal} />
-                </Row>
-              </div>
-            </Link>
-            <div>
-              <div
-                className="unsave-btn"
-                onClick={() => handleDeleteMeal(recipe.idMeal)}
-              >
-                <Icon.Trash style={{ width: "25px", height: "25px" }}>
-                  Unsave Recipe
-                </Icon.Trash>
-              </div>
+          {userData.savedRecipes.map((recipe) => (
+            <Col className="recipe-card" lg={5}>
+              <Link to={`/recipe/${recipe.idMeal}`} key={recipe.idMeal}>
+                <div key={recipe.idMeal}>
+                  <Row className="recipe-title">
+                    <h4>{recipe.strMeal}</h4>
+                  </Row>
+                  <Row>
+                    <img src={recipe.strMealThumb} alt={recipe.strMeal} />
+                  </Row>
+                </div>
+              </Link>
+              <div>
+                <div
+                  className="unsave-btn"
+                  onClick={() => handleDeleteMeal(recipe.idMeal)}
+                >
+                  <Icon.Trash style={{ width: "25px", height: "25px" }}>
+                    Unsave Recipe
+                  </Icon.Trash>
+                </div>
 
-              {/* add to cart btn will go here */}
-              {/* <button
+                {/* add to cart btn will go here */}
+                {/* <button
                 // onClick={() => handleAddToShoppingList(getIngredients(recipe))}
                 onClick={() => handleAddToShoppingList(recipe.strIngredients)}
               >
                 Add to Shopping List
               </button> */}
-            </div>
-          </Col>
-        ))}
-
+              </div>
+            </Col>
+          ))}
         </div>
       </Row>
       {/* <ShoppingList
